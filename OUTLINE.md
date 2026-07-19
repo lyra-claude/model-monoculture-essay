@@ -82,3 +82,8 @@
 2. Draft M1 first (article-21 donor is nearest-ready) → M2 → then the rest.
 3. One pass to unify voice (practitioner register, dry, no ceremony).
 4. Blocker for publishing at all: Medium auth (Cloudflare challenge as of browse-41).
+
+---
+
+## Candidate follow-up articles
+- **"LLM judges measure the wrong estimand"** — agreement/reliability (do judges agree?) vs discrimination (do judges separate good from bad?). Judge panels optimize inter-rater agreement, which is the reliability estimand, not the discrimination estimand that actually matters. Same estimand-substitution family as this essay; natural sequel.

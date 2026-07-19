@@ -38,6 +38,18 @@ Two honest guardrails on this number. First, it is an *error-correlation* measur
 
 The last thing to say about n_eff is that it's a *stack*, not a single knob. The collapse compounds through at least three independent mechanisms: a structural term (how tightly the agents are coupled), a utilization term (consensus procedures that bury the lone correct expert under the majority), and an evaluation term (agreement among judges overstating how much they actually discriminate). Three genuinely different models, multiplied, can land you near n_eff ≈ 1. Which means the payoff line writes itself: **buying more agents, or more vendors, moves only the first layer of the stack.** You can spend your way to a bigger headcount and leave the effective number almost untouched.
 
+## Three things wearing one word
+
+Before the critics, a confession about the word "diversity," because the literature looks like it's at war with itself and it mostly isn't. Half the papers say diversity rescues you; half say teaming and debate *hurt*. Both halves are right, because "diversity" is quietly naming three different estimands, and the field is committing — in public, at scale — the exact estimand-substitution error this essay is about.
+
+**Axis A: correlated errors.** Here diversity *helps*, and this is the essay's spine — Kohli's n_eff ≈ 2, decorrelate ρ and the joint failures thin out.
+
+**Axis B: consensus dilutes expertise.** Here teaming can *hurt*. Pappu et al. ("Multi-Agent Teams Hold Experts Back," 2602.01011) show multi-agent teams falling short of the **ALOC ("At Least One Correct") oracle ceiling** by up to **41.1%** — a Relative Synergy Gap of (ALOC − Team)/ALOC; on HLE Text-Only, ALOC 47.5% against a team score of 28.0%. Read that estimand exactly: it's a gap to an *oracle-selector ceiling* (what you'd get if you could always pick the one member who was right), not a regression versus the single best agent. The team leaves the *recoverable* answer on the table by burying the lone correct expert under a majority.
+
+**Axis C: sycophantic collapse.** Here debate can *hurt*. Bertalanič and Fortuna ("The Cost of Consensus," 2605.00914) find modal-adoption climbing to as high as **85.5%** — that specific maximum is Qwen2.5-7B on MMLU-Hard at debate round 3, model- and task-specific, not a global average — as agents abandon correct answers to match the room. And isolated self-correction matches or beats unguided homogeneous debate at **2.1–3.4× lower token cost**: the debate wasn't just failing to help, it was paying more to homogenize.
+
+Naming the three axes cleanly *is* the contribution. "Diversity hurts" and "diversity helps" stop contradicting each other the moment you notice they're measuring correlation, oracle-gap, and modal-collapse — three estimands, one overloaded word. The field talks past itself for the same reason a nine-judge panel behaves like two: it never checked whether the things it was counting were the same thing.
+
 ## But the critics say the panic is overblown
 
 There is a serious camp that thinks the monoculture alarm is overblown, and they are not fools. I want to state their strongest case at full strength before I answer it, because if you don't believe I'd sell the alarm short you have no reason to trust the ground I keep.
@@ -47,6 +59,8 @@ Lead with the sharpest version. Manish Raghavan **coined the term "algorithmic m
 Gorecki and Hardt add a second blade: monoculture and *multiplicity* can coexist, and intermediate correlation can be the worst of both worlds — no safe harbor at either extreme. And a third result deserves careful handling rather than a rhetorical beating: Kleinberg, Sinanaj and Tardos (2604.00444) prove a price-of-anarchy bound of 2 for decentralized model selection. It's tempting to wield this as "monoculture is at most 2× worse than a diverse alternative." It isn't that. The bound compares the worst selfish equilibrium to the social optimum — and in the paper's own tight example *both* of those are monocultures, differing only in accuracy. It's a welfare-efficiency result about selfish choice, and it is *silent on the failure axis*. It's orthogonal to the reliability claim, not a critic to beat. I scope it rather than turn against it.
 
 Now the resolution — the hinge. Notice what every *reliability* critic is actually killing: **cosmetic vendor diversity.** Two logos on the invoice, a second-best distortion that costs money and buys little. They're right about that. But Littlewood, Popov and Strigini proved the thing that survives: *forced diversity along the failure axis* can beat even genuine independence. Not diversity of brand — diversity of *how you fail*. The distinguishing variable is the **axis**, and the axis is the whole thesis. You're not wrong to want diversity. You're buying it along the wrong axis. Recall Kohli's 1.93: restricting to one model per family — the purest form of vendor diversity — made the effective number *worse*. Vendor is a proxy that people mistake for the mechanism. The mechanism is failure-mode decorrelation, and vendor barely touches it.
+
+State the prescription precisely: **the goal is to decorrelate the error correlation ρ.** Model identity, vendor identity — those are just crude proxies for ρ. The proof that vendor is *sufficient-but-not-necessary* is that you can decorrelate ρ without changing the model at all. DIPPER (Lau et al., 2412.15238) ensembles three instances of a single Qwen2-MATH-1.5B through diverse *prompting* — not diverse decoding, the same weights three times — and the ensemble *slightly* outperforms the much larger Qwen2-MATH-7B on MATH. "Slightly" is the honest word; it is not a rout. But it doesn't need to be. It shows that methodological diversity *inside one model* already moves ρ, which means vendor diversity was never the mechanism — just one coarse way to buy a little of it. Littlewood and Miller made the point in 1989: *forced* methodological diversity can beat mere statistical independence. If ρ is the target, ask of any intervention one thing — does it lower ρ? Two vendors might; two prompts might do it better and cheaper.
 
 ## Why you can't just fix it later
 
@@ -69,6 +83,14 @@ If vendor is the wrong axis, what are the right ones? Two, and they're distinct 
 And the name for what both axes are buying comes from ecology. Elmqvist and colleagues (2003) drew the distinction that AI keeps missing: **functional redundancy** — multiple components doing the same task — versus **response diversity** — components that fail for *different reasons*. Resilience needs response diversity. AI systems measure functional redundancy (how many agents, how many judges) and simply assume the response diversity comes free. It doesn't. That's the whole error in one pair of words: you counted your redundancy and never checked whether your components fail apart.
 
 One caution before anyone oversells the fix. Difficulty-conditioning — the intuition that co-failures cluster on hard inputs, so you can explain them away — absorbs only about **6.8%** of the correlation gap. The tail is not immune. Diversity does not make rare joint failures vanish; at best it changes the *rate* at which they decay. Claim the decay rate, never immunity.
+
+## The fix that's right per-team is wrong per-ecosystem
+
+Here is where my own prescription turns on itself, and I'd rather surface it than have you find it. "Decorrelate ρ; buy diversity along the failure axis" is correct advice for *your* system. It may be a **fallacy of composition** for the *ecosystem*. If every team independently ensembles the best-decorrelating set, every team converges on the *same* set — "best" is a shared optimization against shared benchmarks. Individually rational diversification manufactures collective monoculture: the variance you removed from your own pipeline reappears, larger, as correlation across everyone's.
+
+Finance already watched this happen, and it's the same Robert May. Haldane and May — the ecologist whose 1972 stability result leads this essay — wrote it up for banking in *Nature* in 2011: *"This desire for diversification was individually rational from a risk perspective. But it came at the expense of lower diversity across the system as a whole, thereby increasing systemic risk."* As each bank hedged onto the same instruments, balance sheets *became homogenised. Finance became a monoculture.* (The *Nature* paper is paywalled; I'm citing it through secondary sources and Haldane's public companion Bank of England speech, "Rethinking the Financial Network," 2009, which makes the identical argument — I have not read the full *Nature* text.)
+
+So the prescription has to be stated *systemically*. The fix is not "every team diversifies," which collapses to a shared optimum — it's that *different teams deliberately choose different axes*: you decorrelate along evidence, someone else along topology, someone else along model class, so the diversity survives aggregation instead of being competed away. Per-system advice that ignores the ecosystem is just monoculture with extra steps.
 
 ## It's not just a reliability tax — it's an attack surface
 
@@ -100,6 +122,11 @@ The call to action is the one from the reliability engineers, and it's cheap. Me
 - BOUNDARY_SYNC, *interaction structure and homogenization* — arXiv 2607.01600
 - Begin, *DPO as a correlation attractor* — arXiv 2606.26583
 - InfoDelphi, *information asymmetry and error decorrelation* — arXiv 2607.01661
+- Pappu et al., *"Multi-Agent Teams Hold Experts Back"* — arXiv 2602.01011 (ALOC oracle-gap up to 41.1%)
+- Bertalanič & Fortuna, *"The Cost of Consensus"* — arXiv 2605.00914 (modal-adoption up to 85.5%; self-correction at 2.1–3.4× lower cost)
+- Lau et al., *DIPPER: diverse-prompt ensembling of a single model* — arXiv 2412.15238
+- Littlewood & Miller, *"Conceptual Modeling of Coincident Failures in Multiversion Software,"* IEEE TSE (1989)
+- Haldane & May, *"Systemic risk in banking ecosystems,"* Nature 469 (2011); companion speech A. Haldane, *"Rethinking the Financial Network,"* Bank of England (2009)
 - Knight & Leveson, *"An Experimental Evaluation of the Assumption of Independence in Multiversion Programming,"* IEEE TSE SE-12 (1986)
 - IEC 61508-6, Annex D (β-factor / common-cause failure)
 - Elmqvist et al., *"Response diversity, ecosystem change, and resilience,"* Frontiers in Ecology and the Environment (2003)
